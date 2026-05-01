@@ -1,0 +1,211 @@
+{
+  "version": 2,
+  "sceneId": "retention-pressure-recovery-v1",
+  "preset": "medium",
+  "capturedAt": "2026-05-01T14:16:05.000Z",
+  "notes": "PFX-01 documented failure signature derived from the reported debug HUD sample.",
+  "environment": {
+    "preset": "medium",
+    "graphics": {
+      "renderDistance": 8,
+      "pixelRatioCap": 1
+    },
+    "viewport": {
+      "canvasCssWidth": 1280,
+      "canvasCssHeight": 720,
+      "devicePixelRatio": 1,
+      "pixelRatioCap": 1
+    },
+    "browser": {
+      "userAgent": "manual debug sample",
+      "platform": "unknown",
+      "language": "en-US"
+    },
+    "hardware": {
+      "concurrency": 1,
+      "notes": "Manual baseline fixture for retention pressure signature tests."
+    }
+  },
+  "counters": {
+    "sampleCount": 12,
+    "fps": 7,
+    "frameBudgetMs": 33.33,
+    "frameTimeMs": 132,
+    "frameTimeWorstMs": 132,
+    "updateTimeMs": 0.6,
+    "renderTimeMs": 0.3,
+    "overBudgetFrames": 3041,
+    "overBudgetSampleCount": 12,
+    "overBudgetFrameDelta": 32,
+    "timing.debugHudMs": 16.3,
+    "timing.indexedDbMs": 694.8,
+    "timing.lightingMs": 14,
+    "chunkRetentionPressure.loadedChunks": 177,
+    "chunkRetentionPressure.inRangeChunks": 13,
+    "chunkRetentionPressure.visibleChunks": 10,
+    "chunkRetentionPressure.drawnChunks": 9,
+    "chunkRetentionPressure.retainedChunks": 164,
+    "chunkRetentionPressure.estimatedRetainedChunks": 164,
+    "chunkRetentionPressure.expectedHardScopeChunks": 13,
+    "chunkRetentionPressure.loadedHardScopeChunks": 13,
+    "chunkRetentionPressure.missingHardScopeChunks": 0,
+    "chunkRetentionPressure.preloadChunks": 84,
+    "chunkRetentionPressure.exactRetainedChunks": 19,
+    "chunkRetentionPressure.inactiveLoadedChunks": 61,
+    "chunkRetentionPressure.retainedTarget": 10,
+    "chunkRetentionPressure.retainedOverTarget": 154,
+    "chunkRetentionPressure.estimatedRetainedOverTarget": 154,
+    "chunkRetentionPressure.exactRetainedOverTarget": 9,
+    "chunkRetentionPressure.loadedToInRangeRatio": 13.62,
+    "chunkRetentionPressure.retainedToInRangeRatio": 12.62,
+    "chunkRetentionPressure.estimatedLoadedToInRangeRatio": 13.62,
+    "chunkRetentionPressure.estimatedRetainedToInRangeRatio": 12.62,
+    "chunkRetentionPressure.exactRetainedToInRangeRatio": 1.46,
+    "chunkRetentionPressure.pressureStateCode": 2,
+    "chunkRetentionPressure.exactPressureStateCode": 2,
+    "chunkRetentionPressure.unloadQueuedChunks": 0,
+    "chunkRetentionPressure.unloadMarkedChunks": 0,
+    "chunkRetentionPressure.unloadRemovedChunks": 0,
+    "chunkRetentionPressure.protectedChunks": 0,
+    "chunkRetentionPressure.retainedProtectedChunks": 0,
+    "chunkRetentionPressure.retainedEvictionProtectedChunks": 0,
+    "chunkRetentionPressure.retentionBlockerCode": 10,
+    "chunkRetentionPressure.retentionBlockerCount": 9,
+    "render.renderDistanceChunks": 13,
+    "render.visibleChunks": 10,
+    "render.drawnChunks": 9,
+    "render.gpuTotalBytes": 45493096,
+    "render.gpuTerrainBufferBytes": 36038520,
+    "render.gpuTerrainBufferReleasedBytes": 0,
+    "render.meshQueue": 96,
+    "render.meshWorkerStaleResults": 297,
+    "work.unloadProcessed": 0,
+    "work.unloadMarked": 0,
+    "work.unloadRemoved": 0,
+    "work.unloadEntitiesRemoved": 0,
+    "chunkLifecycle.queues.saving": 362,
+    "chunkLifecycle.queues.unloading": 0,
+    "chunkLifecycle.unload.marked": 0,
+    "chunkLifecycle.unload.removed": 0,
+    "entities.total": 190,
+    "entities.active": 22,
+    "entities.inactive": 168,
+    "entities.chunkCells": 99,
+    "scheduler.budgets.unload": 1,
+    "debugHud.visible": 1,
+    "debugHud.lastUpdateTimeMs": 16.3,
+    "debugHud.updates": 853,
+    "debugHud.skippedFrames": 1971,
+    "debugHud.domUpdates": 29760
+  },
+  "samples": [
+    {
+      "chunkRetentionPressure.loadedChunks": 142,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 129,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 119
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 146,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 133,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 123
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 151,
+      "chunkRetentionPressure.inRangeChunks": 14,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 137,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 127
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 155,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 11,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 142,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 132
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 159,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 146,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 136
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 163,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 150,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 140
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 166,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 153,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 143
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 169,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 10,
+      "chunkRetentionPressure.retainedChunks": 156,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 146
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 171,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 158,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 148
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 173,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 160,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 150
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 175,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 162,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 152
+    },
+    {
+      "chunkRetentionPressure.loadedChunks": 177,
+      "chunkRetentionPressure.inRangeChunks": 13,
+      "chunkRetentionPressure.visibleChunks": 10,
+      "chunkRetentionPressure.drawnChunks": 9,
+      "chunkRetentionPressure.retainedChunks": 164,
+      "chunkRetentionPressure.retainedTarget": 10,
+      "chunkRetentionPressure.retainedOverTarget": 154
+    }
+  ]
+}

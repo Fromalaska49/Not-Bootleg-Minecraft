@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Not Bootleg Minecraft</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <canvas id="game" aria-label="Not Bootleg Minecraft game canvas"></canvas>
+
+    <section id="loadingScreen" class="loading-screen indeterminate hidden" aria-live="polite" aria-label="Loading world" aria-hidden="true">
+      <div class="loading-content">
+        <div id="loadingTitle" class="loading-title">Loading world</div>
+        <div id="loadingStatus" class="loading-status">Preparing level</div>
+        <div class="loading-progress" aria-hidden="true">
+          <div id="loadingProgressBar" class="loading-progress-bar"></div>
+        </div>
+        <div id="loadingProgressText" class="loading-progress-text">Working</div>
+      </div>
+    </section>
+
+    <div id="crosshair" aria-hidden="true"></div>
+
+    <section id="hud" aria-live="polite">
+      <div class="hud-panel hud-status">
+        <span id="fps">0 FPS</span>
+        <span id="position">0, 0, 0</span>
+        <span id="chunks">0 chunks</span>
+      </div>
+      <div class="hud-panel hud-target">
+        <span id="target">Air</span>
+        <span id="saveState">Unsaved</span>
+        <span id="notice"></span>
+      </div>
+      <pre id="debugOverlay" class="hud-panel debug-overlay hidden" aria-hidden="true"></pre>
+    </section>
+
+    <div id="meters" aria-hidden="true">
+      <div id="health"></div>
+      <div id="hunger"></div>
+    </div>
+
+    <nav id="hotbar" aria-label="Hotbar"></nav>
+
+    <div id="inventoryOverlay" class="inventory-overlay hidden" aria-hidden="true"></div>
+
+    <section id="deathOverlay" class="death-overlay hidden" aria-hidden="true">
+      <div class="death-panel">
+        <h2>You died</h2>
+        <p id="deathMessage">Respawn at world spawn.</p>
+        <button id="respawnButton" type="button">Respawn</button>
+      </div>
+    </section>
+
+    <div id="menu">
+      <h1>Not Bootleg Minecraft</h1>
+      <button id="playButton" type="button" disabled>Play Selected World</button>
+      <section class="world-panel" aria-label="World selection">
+        <div id="worldList" class="world-list" role="listbox" aria-label="Local worlds"></div>
+        <div class="world-detail">
+          <div id="worldDetailName" class="world-detail-name">No world selected</div>
+          <dl>
+            <div><dt>Seed</dt><dd id="worldDetailSeed">-</dd></div>
+            <div><dt>Mode</dt><dd id="worldDetailMode">-</dd></div>
+            <div><dt>Difficulty</dt><dd id="worldDetailDifficulty">-</dd></div>
+            <div><dt>Last played</dt><dd id="worldDetailUpdated">-</dd></div>
+            <div><dt>Size</dt><dd id="worldDetailSize">-</dd></div>
+          </dl>
+        </div>
+        <div class="world-form">
+          <label>
+            <span>Name</span>
+            <input id="worldNameInput" type="text" maxlength="48" value="New World">
+          </label>
+          <label>
+            <span>Seed</span>
+            <input id="worldSeedInput" type="text" inputmode="numeric" placeholder="Random">
+          </label>
+        </div>
+        <div class="world-actions">
+          <button id="createWorldButton" type="button">Create</button>
+          <button id="loadWorldButton" type="button" disabled>Play Selected</button>
+          <button id="renameWorldButton" type="button" disabled>Rename</button>
+          <button id="duplicateWorldButton" type="button" disabled>Duplicate</button>
+          <button id="deleteWorldButton" type="button" disabled>Delete</button>
+          <button id="saveButton" type="button" disabled>Save</button>
+        </div>
+      </section>
+      <section class="settings-panel options-panel" aria-label="Options">
+        <details>
+          <summary>Graphics</summary>
+        <label>
+          <span>Preset</span>
+          <select id="graphicsPreset">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="ultra">Ultra</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <div class="settings-grid">
+          <label>
+            <span>Render</span>
+            <input id="renderDistanceInput" type="number" min="1" max="10" step="1">
+          </label>
+          <label>
+            <span>Sim</span>
+            <input id="simulationDistanceInput" type="number" min="1" max="10" step="1">
+          </label>
+          <label>
+            <span>Gen</span>
+            <input id="generationBudgetInput" type="number" min="0" max="8" step="1">
+          </label>
+          <label>
+            <span>Decor</span>
+            <input id="decorationBudgetInput" type="number" min="0" max="12" step="1">
+          </label>
+          <label>
+            <span>Light</span>
+            <input id="lightingBudgetInput" type="number" min="0" max="32" step="1">
+          </label>
+          <label>
+            <span>Build</span>
+            <input id="meshBuildBudgetInput" type="number" min="0" max="8" step="1">
+          </label>
+          <label>
+            <span>Upload</span>
+            <input id="meshUploadBudgetInput" type="number" min="0" max="8" step="1">
+          </label>
+          <label>
+            <span>Save</span>
+            <input id="saveBudgetInput" type="number" min="1" max="256" step="1">
+          </label>
+          <label>
+            <span>Workers</span>
+            <input id="workerCountInput" type="number" min="1" max="8" step="1">
+          </label>
+          <label>
+            <span>FPS cap</span>
+            <input id="frameRateCapInput" type="number" min="15" max="240" step="1">
+          </label>
+          <label>
+            <span>Pixels</span>
+            <input id="pixelRatioCapInput" type="number" min="0.5" max="3" step="0.25">
+          </label>
+        </div>
+        <div class="toggle-grid">
+          <label><input id="particlesToggle" type="checkbox"> Particles</label>
+          <label><input id="fancyLeavesToggle" type="checkbox"> Fancy leaves</label>
+          <label><input id="smoothLightingToggle" type="checkbox"> Smooth lighting</label>
+          <label><input id="cloudsToggle" type="checkbox"> Clouds</label>
+          <label><input id="weatherToggle" type="checkbox"> Weather</label>
+          <label><input id="fogToggle" type="checkbox"> Fog</label>
+          <label><input id="sectionOcclusionToggle" type="checkbox"> Section occlusion</label>
+        </div>
+        </details>
+        <details>
+          <summary>Controls</summary>
+          <div id="controlsList" class="controls-list"></div>
+          <button id="resetControlsButton" type="button">Reset controls</button>
+        </details>
+        <details>
+          <summary>Gameplay</summary>
+          <div class="settings-grid">
+            <label>
+              <span>New mode</span>
+              <select id="gameModeSelect">
+                <option value="survival">Survival</option>
+                <option value="creative">Creative</option>
+              </select>
+            </label>
+            <label>
+              <span>Difficulty</span>
+              <select id="difficultySelect">
+                <option value="peaceful">Peaceful</option>
+                <option value="easy">Easy</option>
+                <option value="normal">Normal</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+            <label>
+              <span>Sensitivity</span>
+              <input id="sensitivityInput" type="number" min="0.1" max="3" step="0.1">
+            </label>
+            <label>
+              <span>FOV</span>
+              <input id="fovInput" type="number" min="50" max="110" step="1">
+            </label>
+          </div>
+          <div class="toggle-grid">
+            <label><input id="keepInventoryToggle" type="checkbox"> Keep inventory</label>
+            <label><input id="invertMouseToggle" type="checkbox"> Invert mouse</label>
+          </div>
+        </details>
+        <details>
+          <summary>Audio</summary>
+          <div class="settings-grid">
+            <label>
+              <span>Master</span>
+              <input id="masterVolumeInput" type="range" min="0" max="1" step="0.05">
+            </label>
+            <label>
+              <span>Music</span>
+              <input id="musicVolumeInput" type="range" min="0" max="1" step="0.05">
+            </label>
+            <label>
+              <span>SFX</span>
+              <input id="sfxVolumeInput" type="range" min="0" max="1" step="0.05">
+            </label>
+            <label><input id="muteToggle" type="checkbox"> Mute</label>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
